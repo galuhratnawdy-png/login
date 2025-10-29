@@ -1,0 +1,16 @@
+useEffect(() => {
+  fetch("/data/regencies.json")
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(data => {
+      // lakukan mapping data supaya sesuai format: { province, city }
+      const mapped = data.map((item: any) => ({
+        province: item.province_name, // tergantung key di JSON
+        city: item.regency_name        // tergantung key di JSON
+      }));
+      setRegions(mapped);
+    })
+    .catch(err => console.error("Failed to load region data", err));
+}, []);
